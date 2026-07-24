@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+  <link rel="icon" type="image/png" href="app/assets/statsicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app/assets/css/style.css" />
+</head>
+
+<body>
+  <main class="landing-shell">
+    <section class="landing-card">
+      <p class="eyebrow">instagram account information</p>
+      <h1>Instagram Dashboard</h1>
+      <p class="landing-subtitle">
+        explore and visualize Instagram data locally, data stored only on device. 
+      </p>
+
+      <div class="landing-actions">
+        <button class="landing-button" id="importZipBtn" type="button">Import via ZIP</button>
+        <input type="file" id="importZipInput" accept=".zip" />
+
+        <button class="landing-button" id="importFolderBtn" type="button">Import via Folder</button>
+        <input type="file" id="importFolderInput" webkitdirectory directory multiple />
+
+        <button class="landing-button secondary" id="autoCheckBtn" type="button">Automate Check</button>
+      </div>
+
+      <p class="landing-status" id="landingStatus">Choose import method</p>
+      <p class="landing-note">
+       if you already copied your export into <code>data/sources</code>, use Automate Check.
+      </p>
+      <p>
+        made by gibssheree
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.45/dist/zip.min.js"></script>
+  <script src="app/assets/js/logger.js"></script>
+  <script src="app/assets/js/data_store.js"></script>
+  <script src="app/assets/js/landing.js"></script>
+</body>
+</html>

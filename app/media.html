@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Viewer - Instagram Data</title>
+
+  <link rel="icon" type="image/png" href="assets/statsicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div class="media-viewer container">
+    <header style="text-align: center; margin-bottom: 2rem;">
+      <h1 style="font-size: 1.8rem;">Media Gallery</h1>
+      <p style="color: var(--ink-soft); margin-top: 0.5rem;">
+        Browse all your Instagram media files
+      </p>
+      <a href="index.html" class="btn btn-secondary" style="margin-top: 1rem;">← Back to Dashboard</a>
+    </header>
+
+    <div class="stats-summary">
+      <h2 style="margin-bottom: 1rem; color: var(--ink);">Media Statistics</h2>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-item">
+          <div class="stat-value" id="totalCount">0</div>
+          <div class="stat-label">Total Files</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="storiesCount">0</div>
+          <div class="stat-label">Stories</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="archivedCount">0</div>
+          <div class="stat-label">Archived Posts</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="profileCount">0</div>
+          <div class="stat-label">Profile Media</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <input type="text" class="filter-input" id="searchInput" placeholder="Search by filename...">
+      <select id="typeFilter" class="filter-input" style="flex: 0 0 150px;">
+        <option value="">All Types</option>
+        <option value=".jpg">.jpg</option>
+        <option value=".jpeg">.jpeg</option>
+        <option value=".png">.png</option>
+        <option value=".webp">.webp</option>
+        <option value=".heic">.heic</option>
+        <option value=".mp4">.mp4</option>
+        <option value=".mov">.mov</option>
+      </select>
+    </div>
+
+    <div class="media-tabs">
+      <button class="media-tab active" data-category="all">All Media</button>
+      <button class="media-tab" data-category="stories">Stories</button>
+      <button class="media-tab" data-category="archived_posts">Archived Posts</button>
+      <button class="media-tab" data-category="profile">Profile</button>
+    </div>
+
+    <div id="mediaContainer">
+      <div class="loading-spinner">Loading media files...</div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose">×</button>
+      <img class="lightbox-media" id="lightboxMedia" alt="Media preview">
+    </div>
+  </div>
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path
+        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+    </svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.45/dist/zip.min.js"></script>
+  <script src="assets/js/data_store.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/media.js"></script>
+</body>
+
+</html>

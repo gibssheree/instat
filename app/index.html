@@ -1,0 +1,746 @@
+﻿<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instagram Data Dashboard</title>
+    <link rel="icon" type="image/png" href="assets/statsicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+    <script src="assets/js/logger.js"></script>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+    </button>
+    <button class="landing-return" id="backToLanding" type="button">Back to home</button>
+
+    <header class="hero container">
+        <div class="hero__text">
+            <p class="eyebrow">instagram account information</p>
+            <h1>Instagram Data Dashboard</h1>
+            <p class="subtitle">
+                instagram data only for visualization and exploration, all data is stored locally on your device. No data training used in this web.
+            </p>
+            <div class="chip-row">
+                <div class="chip">
+                    <span class="chip__label">Followers</span>
+                    <span class="chip__value" data-number="0" data-stat="connections.followers">0</span>
+                </div>
+                <div class="chip">
+                    <span class="chip__label">Following</span>
+                    <span class="chip__value" data-number="0" data-stat="connections.following">0</span>
+                </div>
+                <div class="chip">
+                    <span class="chip__label">Saved posts</span>
+                    <span class="chip__value" data-number="0" data-stat="shopping.savedPosts">0</span>
+                </div>
+                <div class="chip">
+                    <span class="chip__label">Story likes</span>
+                    <span class="chip__value" data-number="0" data-stat="story.likes">0</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero__panel">
+            <div class="panel-card">
+                <h2>Account timeline</h2>
+                <div class="timeline">
+                    <div class="timeline__range">
+                        <div>
+                            <span class="label">First story</span>
+                            <strong data-stat="profile.firstStory">0</strong>
+                        </div>
+                        <div>
+                            <span class="label">Last story</span>
+                            <strong data-stat="profile.lastStory">0</strong>
+                        </div>
+                    </div>
+                    <div class="timeline__bar">
+                        <span class="marker marker--start" data-stat="profile.firstStoryYear">0</span>
+                        <span class="marker marker--end" data-stat="profile.lastStoryYear">0</span>
+                    </div>
+                    <div class="timeline__meta">
+                        <div>
+                            <span class="label">Last login</span>
+                            <strong data-stat="profile.lastLogin">0</strong>
+                        </div>
+                        <div>
+                            <span class="label">Last logout</span>
+                            <strong data-stat="profile.lastLogout">0</strong>
+                        </div>
+                        <div>
+                            <span class="label">Country code</span>
+                            <strong data-stat="profile.countryCode">0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-card">
+                <h2>Activity mix</h2>
+                <div class="mix-bar">
+                    <span class="mix mix--ads" data-label="Ads" data-value="0"></span>
+                    <span class="mix mix--posts" data-label="Posts" data-value="0"></span>
+                    <span class="mix mix--videos" data-label="Videos" data-value="0"></span>
+                </div>
+                <div class="mix-legend">
+                    <div>
+                        <span class="swatch swatch--ads"></span>Ads viewed
+                    </div>
+                    <div>
+                        <span class="swatch swatch--posts"></span>Posts
+                        viewed
+                    </div>
+                    <div>
+                        <span class="swatch swatch--videos"></span>Videos
+                        watched
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="kpi-grid container">
+        <article class="kpi-card" style="--delay: 0.05s">
+            <span class="kpi-label">Total activity views</span>
+            <strong class="kpi-value" data-metric="activity-total">0</strong>
+            <span class="kpi-sub">Ads + posts + videos</span>
+        </article>
+        <article class="kpi-card" style="--delay: 0.1s">
+            <span class="kpi-label">Story interactions</span>
+            <strong class="kpi-value" data-metric="story-total">0</strong>
+            <span class="kpi-sub">Likes, polls, questions, quizzes</span>
+        </article>
+        <article class="kpi-card" style="--delay: 0.15s">
+            <span class="kpi-label">Media items</span>
+            <strong class="kpi-value" data-metric="media-total">0</strong>
+            <span class="kpi-sub">Stories, archived posts, profile</span>
+        </article>
+        <article class="kpi-card" style="--delay: 0.2s">
+            <span class="kpi-label">Message threads</span>
+            <strong class="kpi-value" data-metric="message-total">0</strong>
+            <span class="kpi-sub">Inbox and requests</span>
+        </article>
+        <article class="kpi-card" style="--delay: 0.25s">
+            <span class="kpi-label">Off Meta apps</span>
+            <strong class="kpi-value" data-number="0">0</strong>
+            <span class="kpi-sub">Total events: 0</span>
+        </article>
+        <article class="kpi-card" style="--delay: 0.3s">
+            <span class="kpi-label">Link history</span>
+            <strong class="kpi-value" data-number="0">0</strong>
+            <span class="kpi-sub">Recent outbound visits</span>
+        </article>
+    </section>
+
+    <nav class="tabs container" aria-label="Dashboard sections">
+        <button class="tab is-active" data-tab="overview" type="button" aria-selected="true">
+            Overview
+        </button>
+        <button class="tab" data-tab="connections" type="button" aria-selected="false">
+            Connections
+        </button>
+        <button class="tab" data-tab="activity" type="button" aria-selected="false">
+            Activity
+        </button>
+        <button class="tab" data-tab="shopping" type="button" aria-selected="false">
+            Shopping and Saved
+        </button>
+        <button class="tab" data-tab="media" type="button" aria-selected="false">
+            Media and Messages
+        </button>
+        <button class="tab" data-tab="security" type="button" aria-selected="false">
+            Security and Apps
+        </button>
+    </nav>
+
+    <main class="container">
+        <section class="panel is-active" data-panel="overview">
+            <div class="panel-grid">
+                <article class="card" style="--delay: 0.05s">
+                    <h3>Profile signals</h3>
+                    <p>Contact syncing: <strong data-stat="profile.contactSyncing">0</strong></p>
+                    <p>Shared live video: <strong data-stat="profile.sharedLiveVideo">0</strong></p>
+                    <p>First country code: <strong data-stat="profile.countryCode">0</strong></p>
+                    <p>Searches logged: <strong data-number="0" data-stat="logged.profileSearches">0</strong></p>
+                </article>
+                <article class="card" style="--delay: 0.1s">
+                    <h3>Connection balance</h3>
+                    <p>Followers: <strong data-number="0" data-stat="connections.followers">0</strong></p>
+                    <p>Following: <strong data-number="0" data-stat="connections.following">0</strong></p>
+                    <p>
+                        Follower ratio:
+                        <strong data-metric="ratio">0</strong>
+                    </p>
+                    <p>Close friends: <strong data-stat="privacy.closeFriends">0</strong></p>
+                </article>
+                <article class="card" style="--delay: 0.15s">
+                    <h3>Interaction focus</h3>
+                    <p>
+                        Story likes: <strong data-number="0" data-stat="story.likes">0</strong>
+                    </p>
+                    <p>Polls: <strong data-number="0" data-stat="story.polls">0</strong></p>
+                    <p>Questions: <strong data-number="0" data-stat="story.questions">0</strong></p>
+                    <p>Quizzes: <strong data-number="0" data-stat="story.quizzes">0</strong></p>
+                </article>
+                <article class="card" style="--delay: 0.2s">
+                    <h3>Saved and shopping</h3>
+                    <p>
+                        Saved posts: <strong data-number="0" data-stat="shopping.savedPosts">0</strong>
+                    </p>
+                    <p>
+                        Saved collections:
+                        <strong data-number="0">0</strong>
+                    </p>
+                    <p>
+                        Recently viewed items:
+                        <strong data-number="0" data-stat="shopping.shoppingItems">0</strong>
+                    </p>
+                    <p>
+                        Wishlist items: <strong data-number="0">0</strong>
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" data-panel="connections">
+            <div class="panel-grid-custom">
+                <!-- Main Connections -->
+                <article class="card list-card expandable-card" data-source="followers" data-filter
+                    style="--delay: 0.05s">
+                    <div class="list-card__head">
+                        <h3>
+                            Followers (<strong data-count="followers">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search followers..."
+                            aria-label="Search followers" />
+                        <div class="detail-list" data-list="followers">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card list-card expandable-card" data-source="following" data-filter
+                    style="--delay: 0.1s">
+                    <div class="list-card__head">
+                        <h3>
+                            Following (<strong data-count="following">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search following..."
+                            aria-label="Search following" />
+                        <div class="detail-list" data-list="following">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card list-card expandable-card" data-source="not-following-back" data-filter
+                    style="--delay: 0.12s; border: 1px solid var(--coral);">
+                    <div class="list-card__head">
+                        <h3>
+                            Not Following Back (<strong data-count="not-following-back">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <p
+                            style="font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.5rem; padding: 0 0.5rem;">
+                            People you follow who don't follow you back.
+                        </p>
+                        <input class="filter-input" type="search" placeholder="Search usernames..."
+                            aria-label="Search list" />
+                        <div class="detail-list" data-list="not-following-back">
+                            <div style="text-align: center; padding: 1rem;">
+                                <p style="margin-bottom: 1rem; color: var(--text-secondary);">Click the button below to
+                                    calculate who isn't following you back.</p>
+                                <button id="btn-calc-non-followers" class="btn" style="background: var(--coral); color: var(--on-accent);">
+                                    Calculate Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Privacy Stats -->
+                <article class="card" style="--delay: 0.15s">
+                    <h3>Privacy Overview</h3>
+                    <p>Close friends: <strong data-stat="privacy.closeFriends">0</strong></p>
+                    <p>Restricted profiles: <strong data-stat="privacy.restricted">0</strong></p>
+                    <p>Hide story from: <strong data-stat="privacy.hideStoryFrom">0</strong></p>
+                    <p>
+                        Follower ratio:
+                        <strong data-metric="ratio">0</strong>
+                    </p>
+                </article>
+
+                <!-- Privacy Lists -->
+                <article class="card list-card expandable-card" data-source="close-friends" data-filter
+                    style="--delay: 0.2s">
+                    <div class="list-card__head">
+                        <h3>
+                            ⭐ Close Friends (<strong data-stat="privacy.closeFriends">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search close friends..."
+                            aria-label="Search close friends" />
+                        <div class="detail-list" data-list="close-friends">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card list-card expandable-card" data-source="restricted-profiles" data-filter
+                    style="--delay: 0.25s">
+                    <div class="list-card__head">
+                        <h3>
+                            Restricted (<strong data-stat="privacy.restricted">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search restricted..."
+                            aria-label="Search restricted" />
+                        <div class="detail-list" data-list="restricted-profiles">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card list-card expandable-card" data-source="hide-story-from" data-filter
+                    style="--delay: 0.3s">
+                    <div class="list-card__head">
+                        <h3>
+                            Hide Story From (<strong data-stat="privacy.hideStoryFrom">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search hidden..."
+                            aria-label="Search hidden" />
+                        <div class="detail-list" data-list="hide-story-from">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" data-panel="activity">
+            <div class="panel-grid">
+                <article class="card list-card expandable-card" data-source="ads" data-filter style="--delay: 0.05s">
+                    <div class="list-card__head">
+                        <h3>
+                            Ads Viewed (<strong data-count="ads">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search ads..." aria-label="Search ads" />
+                        <div class="detail-list" data-list="ads">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="posts" data-filter style="--delay: 0.1s">
+                    <div class="list-card__head">
+                        <h3>
+                            Posts Viewed (<strong data-count="posts">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search posts..."
+                            aria-label="Search posts" />
+                        <div class="detail-list" data-list="posts">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="videos" data-filter style="--delay: 0.15s">
+                    <div class="list-card__head">
+                        <h3>
+                            Videos Watched (<strong data-count="videos">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search videos..."
+                            aria-label="Search videos" />
+                        <div class="detail-list" data-list="videos">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="story-likes" data-filter
+                    style="--delay: 0.2s">
+                    <div class="list-card__head">
+                        <h3>
+                            Story Likes (<strong data-count="story-likes">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search story likes..."
+                            aria-label="Search story likes" />
+                        <div class="detail-list" data-list="story-likes">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="polls" data-filter style="--delay: 0.25s">
+                    <div class="list-card__head">
+                        <h3>
+                            Polls (<strong data-count="polls">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search polls..."
+                            aria-label="Search polls" />
+                        <div class="detail-list" data-list="polls">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="questions" data-filter
+                    style="--delay: 0.3s">
+                    <div class="list-card__head">
+                        <h3>
+                            Questions (<strong data-count="questions">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search questions..."
+                            aria-label="Search questions" />
+                        <div class="detail-list" data-list="questions">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <!-- New Activity Cards -->
+                <article class="card list-card expandable-card" data-source="post-comments" data-filter
+                    style="--delay: 0.35s">
+                    <div class="list-card__head">
+                        <h3>
+                            Post Comments (<strong data-count="post-comments">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search comments..."
+                            aria-label="Search comments" />
+                        <div class="detail-list" data-list="post-comments">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="reels-comments" data-filter
+                    style="--delay: 0.4s">
+                    <div class="list-card__head">
+                        <h3>
+                            Reels Comments (<strong data-count="reels-comments">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search comments..."
+                            aria-label="Search comments" />
+                        <div class="detail-list" data-list="reels-comments">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="liked-comments" data-filter
+                    style="--delay: 0.45s">
+                    <div class="list-card__head">
+                        <h3>
+                            Liked Comments (<strong data-count="liked-comments">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search liked comments..."
+                            aria-label="Search liked comments" />
+                        <div class="detail-list" data-list="liked-comments">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="profile-searches" data-filter
+                    style="--delay: 0.5s">
+                    <div class="list-card__head">
+                        <h3>
+                            Recent Searches (<strong data-count="profile-searches">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search searches..."
+                            aria-label="Search searches" />
+                        <div class="detail-list" data-list="profile-searches">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" data-panel="shopping">
+            <div class="panel-grid">
+                <article class="card list-card expandable-card" data-source="saved-posts" data-filter
+                    style="--delay: 0.05s">
+                    <div class="list-card__head">
+                        <h3>
+                            Saved Posts (<strong data-count="saved-posts">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search saved posts..."
+                            aria-label="Search saved posts" />
+                        <div class="detail-list" data-list="saved-posts">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="liked-posts" data-filter
+                    style="--delay: 0.1s">
+                    <div class="list-card__head">
+                        <h3>
+                            Liked Posts (<strong data-count="liked-posts">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search liked posts..."
+                            aria-label="Search liked posts" />
+                        <div class="detail-list" data-list="liked-posts">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="shopping-items" data-filter
+                    style="--delay: 0.15s">
+                    <div class="list-card__head">
+                        <h3>
+                            Shopping Items (<strong data-count="shopping-items">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search shopping items..."
+                            aria-label="Search shopping items" />
+                        <div class="detail-list" data-list="shopping-items">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" data-panel="media">
+            <div class="panel-grid">
+                <article class="card" style="--delay: 0.05s">
+                    <h3>Media Summary</h3>
+                    <p>
+                        Stories:
+                        <strong data-stat="media.stories">0</strong>
+                    </p>
+                    <p>
+                        Archived posts:
+                        <strong data-stat="media.archived">0</strong>
+                    </p>
+                    <p>
+                        Profile media:
+                        <strong data-stat="media.profile">0</strong>
+                    </p>
+                    <p>
+                        MP4 videos: <strong data-stat="media.mp4">0</strong>
+                    </p>
+                    <p>
+                        JPG images: <strong data-stat="media.jpg">0</strong>
+                    </p>
+                    <p>
+                        WEBP images:
+                        <strong data-stat="media.webp">0</strong>
+                    </p>
+                    <p style="margin-top: 1rem">
+                        <a href="media.html" target="_blank" class="btn btn-primary">View Media Gallery</a>
+                    </p>
+                </article>
+
+                <article class="card" style="--delay: 0.08s">
+                    <h3>Messages</h3>
+                    <p>
+                        Inbox threads:
+                        <strong data-count="inbox-threads">0</strong>
+                    </p>
+                    <p>
+                        Message requests:
+                        <strong data-count="message-requests">0</strong>
+                    </p>
+                    <p style="margin-top: 1rem">
+                        <a href="messages.html" class="btn btn-primary">Open Message Viewer</a>
+                    </p>
+                </article>
+
+                <article class="card list-card expandable-card" data-source="archived-posts" data-filter
+                    style="--delay: 0.1s">
+                    <div class="list-card__head">
+                        <h3>
+                            Archived Posts (<strong data-stat="media.archived">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search archived posts..."
+                            aria-label="Search archived posts" />
+                        <div class="detail-list" data-list="archived-posts">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" data-panel="security">
+            <div class="panel-grid">
+                <!-- New Security Cards -->
+                <article class="card list-card expandable-card" data-source="login-activity" data-filter
+                    style="--delay: 0.15s">
+                    <div class="list-card__head">
+                        <h3>
+                            Login Activity (<strong data-count="login-activity">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search logins..."
+                            aria-label="Search logins" />
+                        <div class="detail-list" data-list="login-activity">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+                <article class="card list-card expandable-card" data-source="profile-changes" data-filter
+                    style="--delay: 0.2s">
+                    <div class="list-card__head">
+                        <h3>
+                            Profile Changes (<strong data-count="profile-changes">0</strong>)
+                        </h3>
+                        <button class="expand-btn" type="button" aria-label="Expand details">
+                            ▼
+                        </button>
+                    </div>
+                    <div class="expandable-content" style="display: none">
+                        <input class="filter-input" type="search" placeholder="Search changes..."
+                            aria-label="Search changes" />
+                        <div class="detail-list" data-list="profile-changes">
+                            Loading...
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Universal Data Modal -->
+    <div class="modal-overlay" id="dataModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Data</h3>
+                <button class="modal-close" type="button" aria-label="Close modal">
+                    ×
+                </button>
+            </div>
+            <div class="modal-body">
+                <input class="modal-filter-input" type="search" placeholder="Search..." aria-label="Filter items" />
+                <div class="modal-list" id="modalDataList">
+                    Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="modal-overlay" id="messageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Conversation</h3>
+                <button class="modal-close" type="button" aria-label="Close modal">
+                    ×
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="message-thread" id="messageThread">
+                    Loading messages...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.45/dist/zip.min.js"></script>
+    <script src="assets/js/data_store.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/return_to_landing.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
